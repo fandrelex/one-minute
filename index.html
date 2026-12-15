@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111019">
+  <meta name="description" content="Fünf Disziplinen. Eine Minute. Spiele die tägliche Herausforderung oder trainiere deine Bestleistung.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ONE MINUTE — 60 seconds. Five disciplines.">
+  <meta property="og:description" content="One daily challenge. Five disciplines. How high can you score in 60 seconds?">
+  <meta property="og:image" content="./assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ONE MINUTE title and a 60-second timer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <title>ONE MINUTE</title>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Zum Inhalt / Skip to content</a>
+  <div id="app">
+    <main id="content" class="loading">
+      <div class="loading-mark" aria-hidden="true">01</div>
+      <h1>ONE MINUTE</h1>
+      <noscript>Zum Spielen brauchst du JavaScript. / Enable JavaScript to play.</noscript>
+    </main>
+  </div>
+  <div id="status" class="sr-only" role="status"></div>
+  <div id="toast" class="toast" aria-hidden="true" hidden></div>
+</body>
+</html>
