@@ -30,12 +30,30 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  deploy:
+  build:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Prepare static site
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: python3 scripts/build_pages.py _site --base-url "$PAGES_URL" --revision "$GITHUB_SHA"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
       pages: write
       id-token: write
     concurrency:
@@ -45,15 +63,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-        id: pages
-      - name: Prepare static site
-        env:
-          PAGES_URL: ${{ steps.pages.outputs.base_url }}
-        run: python3 scripts/build_pages.py _site --base-url "$PAGES_URL" --revision "$GITHUB_SHA"
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5
         id: deployment
